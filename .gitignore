@@ -1,0 +1,10 @@
+# Access lock & temporary files
+*.laccdb
+*.ldb
+_tmp*
+_*.bas
+_*.txt
+
+# Python cache
+__pycache__/
+*.pyc
