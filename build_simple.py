@@ -505,8 +505,7 @@ Public Function WalkInName() As String: WalkInName = @@VN(Khách lẻ)@@: End Fu
 Public Function SqlStr(ByVal s As String) As String: SqlStr = "'" & Replace(s, "'", "''") & "'": End Function
 
 Public Sub AnCuaSoAccess()
-    On Error Resume Next
-    ShowWindow Application.hWndAccessApp, SW_HIDE
+    ' Khong an cua so chinh Access (tranh loi tu an / tu tat khi bam Enable Content tren mot so may)
 End Sub
 
 Public Sub HienCuaSoAccess()
@@ -1119,17 +1118,6 @@ Private Sub btnHuy_Click()
     End If
 End Sub
 
-Private Sub Form_Unload(Cancel As Integer)
-    On Error Resume Next
-    If Not gCheDoThietKe Then
-        If Not CurrentProject.AllForms("frmQuanLyTonKho").IsLoaded And _
-           Not CurrentProject.AllForms("frmTimKiemDon").IsLoaded And _
-           Not CurrentProject.AllForms("frmKhachHang").IsLoaded Then
-            gCheDoThietKe = True
-            Application.Quit acQuitSaveNone
-        End If
-    End If
-End Sub
 ''' + nav_vba_block("frmThemDonHang")
     close_form(acc, tmp, "frmThemDonHang", vba_them)
 
@@ -1279,17 +1267,6 @@ ErrHandler:
     MsgBoxVN @@VN(Không thể xóa sản phẩm đã có trong đơn hàng.)@@, vbExclamation + vbOKOnly
 End Sub
 
-Private Sub Form_Unload(Cancel As Integer)
-    On Error Resume Next
-    If Not gCheDoThietKe Then
-        If Not CurrentProject.AllForms("frmThemDonHang").IsLoaded And _
-           Not CurrentProject.AllForms("frmTimKiemDon").IsLoaded And _
-           Not CurrentProject.AllForms("frmKhachHang").IsLoaded Then
-            gCheDoThietKe = True
-            Application.Quit acQuitSaveNone
-        End If
-    End If
-End Sub
 ''' + nav_vba_block("frmQuanLyTonKho")
     close_form(acc, tmp, "frmQuanLyTonKho", vba_kho)
 
@@ -1435,17 +1412,6 @@ Private Sub btnMo_Click()
     End If
 End Sub
 
-Private Sub Form_Unload(Cancel As Integer)
-    On Error Resume Next
-    If Not gCheDoThietKe Then
-        If Not CurrentProject.AllForms("frmThemDonHang").IsLoaded And _
-           Not CurrentProject.AllForms("frmQuanLyTonKho").IsLoaded And _
-           Not CurrentProject.AllForms("frmKhachHang").IsLoaded Then
-            gCheDoThietKe = True
-            Application.Quit acQuitSaveNone
-        End If
-    End If
-End Sub
 ''' + nav_vba_block("frmTimKiemDon")
     close_form(acc, tmp, "frmTimKiemDon", vba_tim)
 
@@ -1532,17 +1498,6 @@ Private Sub btnCapNhat_Click()
     MsgBoxVN @@VN(Đã cập nhật dữ liệu mua hàng.)@@, vbInformation + vbOKOnly
 End Sub
 
-Private Sub Form_Unload(Cancel As Integer)
-    On Error Resume Next
-    If Not gCheDoThietKe Then
-        If Not CurrentProject.AllForms("frmThemDonHang").IsLoaded And _
-           Not CurrentProject.AllForms("frmQuanLyTonKho").IsLoaded And _
-           Not CurrentProject.AllForms("frmTimKiemDon").IsLoaded Then
-            gCheDoThietKe = True
-            Application.Quit acQuitSaveNone
-        End If
-    End If
-End Sub
 ''' + nav_vba_block("frmKhachHang")
     close_form(acc, tmp, "frmKhachHang", vba_kh)
 
